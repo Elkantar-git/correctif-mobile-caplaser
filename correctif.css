@@ -6,6 +6,13 @@
   .page-header-container .page-header-container-title-h2,
   .page-header-container .page-header-container-title-p {
     width: 100% !important;
-    text-align: left !important;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  /* Ne pas couper les noms de marques et de villes */
+  .page-header-container .page-header-container-title-p a {
+    -webkit-hyphens: manual;
+    hyphens: manual;
   }
 }

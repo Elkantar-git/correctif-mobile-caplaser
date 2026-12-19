@@ -27,14 +27,23 @@ Le texte commence donc 15 px plus loin que le bord gauche du cadre et le dépass
   .page-header-container .page-header-container-title-h2,
   .page-header-container .page-header-container-title-p {
     width: 100% !important;
-    text-align: left !important;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  /* Ne pas couper les noms de marques et de villes */
+  .page-header-container .page-header-container-title-p a {
+    -webkit-hyphens: manual;
+    hyphens: manual;
   }
 }
 ```
 
 - `width: 100%` : le texte prend la largeur disponible dans le cadre, et non celle de l'écran.
-- `text-align: left` : supprime les grands espaces créés par le texte justifié sur un écran étroit.
-- `!important` : nécessaire ici, car les règles existantes l'emportent sinon.
+- Le texte reste justifié, comme dans la version d'origine.
+- `hyphens: auto` : la césure automatique réduit les grands espaces entre les mots sur un écran étroit.
+- `hyphens: manual` sur les liens : évite de couper les noms de marques et de villes.
+- `!important` sur la largeur : nécessaire, car la règle existante l'utilise déjà.
 
 Le code est dans [`correctif.css`](correctif.css), à placer après les règles existantes de `style.css`.
 
