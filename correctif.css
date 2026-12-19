@@ -1,0 +1,11 @@
+/* Page « Groupe Caplaser », mobile.
+   Cause : le cadre fait 80vw avec 15px de padding, et le titre et le paragraphe
+   font aussi 80vw : ils dépassent donc de 15px à droite.
+   À placer après les règles existantes de style.css. */
+@media screen and (max-width: 700px) {
+  .page-header-container .page-header-container-title-h2,
+  .page-header-container .page-header-container-title-p {
+    width: 100% !important;
+    text-align: left !important;
+  }
+}
